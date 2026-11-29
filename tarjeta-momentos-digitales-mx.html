@@ -249,6 +249,49 @@
         border:1px solid rgba(255,240,190,.5);
       }
 
+      /* ---------- Planes ---------- */
+      .plan-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+      .plan-tab{
+        flex:1 1 auto; min-height:46px; padding:10px 12px;
+        border-radius:999px; border:1px solid var(--line-soft);
+        background:var(--surface); color:var(--muted);
+        font-family:inherit; font-size:15px; font-weight:600; cursor:pointer;
+        transition:background .2s ease, color .2s ease, border-color .2s ease;
+      }
+      .plan-tab[aria-selected="true"]{
+        background:linear-gradient(180deg, var(--gold-2), var(--gold));
+        color:#221806; border-color:rgba(255,240,190,.5);
+      }
+      .plan-panel[hidden]{display:none}
+      .plan-panel{
+        border:1px solid var(--line-soft); border-radius:16px;
+        background:linear-gradient(180deg, var(--surface-2), var(--surface));
+        padding:18px 16px 16px;
+      }
+      .plan-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px}
+      .plan-head h3{
+        margin:0; font-family:"Cormorant Garamond", serif;
+        font-size:30px; font-weight:600; line-height:1.05; color:var(--cream);
+      }
+      .plan-badge{
+        display:inline-block; margin-top:6px;
+        font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600;
+        color:#221806; background:linear-gradient(180deg, var(--gold-2), var(--gold));
+        border-radius:999px; padding:3px 9px;
+      }
+      .plan-price{text-align:right; flex:none}
+      .plan-price small{display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-2)}
+      .plan-price b{font-size:30px; color:var(--gold-2); font-weight:600; line-height:1}
+      .plan-price span{display:block; font-size:12px; color:var(--muted-2); margin-top:2px}
+      .plan-includes-note{
+        margin:12px 0 0; font-size:15px; line-height:1.55; color:var(--muted); font-weight:300;
+      }
+      .plan-includes-note b{color:var(--cream); font-weight:500}
+      .plan-list{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:9px}
+      .plan-list li{display:flex; gap:10px; font-size:15.5px; line-height:1.55; color:var(--muted); font-weight:300}
+      .plan-list li b{color:var(--cream); font-weight:500}
+      .plan-list li::before{content:"◆"; color:var(--gold); font-size:10px; margin-top:5px; flex:none}
+
       /* ---------- Includes ---------- */
       .includes{
         border:1px dashed var(--line);
@@ -324,6 +367,7 @@
               </a>
             </div>
             <a class="ex-btn" href="#ejemplos">Ver invitaciones de ejemplo ›</a>
+            <a class="ex-btn" href="#planes">Ver planes y precios de invitaciones ›</a>
           </section>
 
           <!-- EXAMPLES -->
@@ -372,6 +416,75 @@
               <h3>Posada Navideña · Familia Epicor</h3>
               <p>Invitación de temporada en verde y dorado: se abre tocando la esfera, con música navideña, itinerario y todo lo que habrá en la fiesta.</p>
               <a class="ex-live" href="https://invitacion-posada-navidena.vercel.app/" target="_blank" rel="noopener">Abrir invitación en vivo ›</a>
+            </div>
+          </section>
+
+          <!-- PLANS -->
+          <section class="section" id="planes" aria-labelledby="planes-title">
+            <div class="section-head">
+              <h2 class="section-title" id="planes-title">Planes de invitaciones</h2>
+              <span class="section-note">Elige tu plan</span>
+            </div>
+            <p class="ex-intro">Tres planes para cada tipo de evento. Toca un plan para ver todo lo que incluye. Con el 50% de anticipo apartas tu fecha.</p>
+
+            <div class="plan-tabs" role="tablist" aria-label="Planes de invitaciones digitales">
+              <button class="plan-tab" type="button" role="tab" id="plan-tab-esencial" aria-selected="true" aria-controls="plan-panel-esencial" data-panel="plan-panel-esencial">Esencial · $250</button>
+              <button class="plan-tab" type="button" role="tab" id="plan-tab-pro" aria-selected="false" aria-controls="plan-panel-pro" data-panel="plan-panel-pro">Pro · $800</button>
+              <button class="plan-tab" type="button" role="tab" id="plan-tab-premium" aria-selected="false" aria-controls="plan-panel-premium" data-panel="plan-panel-premium">Premium · $1,500</button>
+            </div>
+
+            <div class="plan-panel" id="plan-panel-esencial" role="tabpanel" aria-labelledby="plan-tab-esencial">
+              <div class="plan-head">
+                <h3>Esencial</h3>
+                <div class="plan-price"><small>Precio</small><b>$250</b><span>MXN</span></div>
+              </div>
+              <p class="plan-includes-note">Tu invitación digital completa, lista para compartir:</p>
+              <ul class="plan-list">
+                <li><span><b>Diseño personalizado</b> con los colores y el estilo de tu evento.</span></li>
+                <li><span><b>Sobre animado</b> con sello y los nombres de los festejados.</span></li>
+                <li><span><b>Cuenta regresiva</b> y fecha del evento.</span></li>
+                <li><span><b>Música de fondo</b> a tu elección.</span></li>
+                <li><span><b>Mapa con Google Maps</b> para llegar sin perderte.</span></li>
+                <li><span><b>Galería de fotos</b> de los festejados.</span></li>
+                <li><span><b>Mesa de regalos</b> y código de vestimenta.</span></li>
+                <li><span><b>Agregar al calendario</b> con un toque.</span></li>
+                <li><span><b>Confirmación por WhatsApp</b> de tus invitados.</span></li>
+              </ul>
+              <a class="ex-live" href="https://wa.me/525663812199?text=Hola%2C%20quiero%20el%20plan%20Esencial%20(%24250)%20para%20mi%20invitaci%C3%B3n%20digital." target="_blank" rel="noopener">Quiero el plan Esencial ›</a>
+            </div>
+
+            <div class="plan-panel" id="plan-panel-pro" role="tabpanel" aria-labelledby="plan-tab-pro" hidden>
+              <div class="plan-head">
+                <div>
+                  <h3>Pro</h3>
+                  <span class="plan-badge">Más elegido</span>
+                </div>
+                <div class="plan-price"><small>Precio</small><b>$800</b><span>MXN</span></div>
+              </div>
+              <p class="plan-includes-note"><b>Todo lo del plan Esencial</b>, más el control completo de tus invitados:</p>
+              <ul class="plan-list">
+                <li><span><b>Código personal por invitado:</b> cada quien abre solo su invitación.</span></li>
+                <li><span><b>Confirmación en la nube:</b> las respuestas se guardan solas, sin capturas.</span></li>
+                <li><span><b>Pase digital con QR</b> para cada invitado.</span></li>
+                <li><span><b>Control de invitados en vivo:</b> confirmados, pendientes y total de personas.</span></li>
+                <li><span><b>Escáner en la puerta:</b> acceso rápido y sin filas el día del evento.</span></li>
+              </ul>
+              <a class="ex-live" href="https://wa.me/525663812199?text=Hola%2C%20quiero%20el%20plan%20Pro%20(%24800)%20para%20mi%20invitaci%C3%B3n%20digital." target="_blank" rel="noopener">Quiero el plan Pro ›</a>
+            </div>
+
+            <div class="plan-panel" id="plan-panel-premium" role="tabpanel" aria-labelledby="plan-tab-premium" hidden>
+              <div class="plan-head">
+                <h3>Premium</h3>
+                <div class="plan-price"><small>Precio</small><b>$1,500</b><span>MXN</span></div>
+              </div>
+              <p class="plan-includes-note"><b>Todo lo del plan Pro</b>, más la experiencia completa:</p>
+              <ul class="plan-list">
+                <li><span><b>Video dentro de la invitación</b>, integrado en el diseño.</span></li>
+                <li><span><b>Lugares asignados</b> para cada invitado.</span></li>
+                <li><span><b>Álbum de recuerdos con QR:</b> tus invitados comparten sus fotos y dedicatorias.</span></li>
+                <li><span><b>Atención personalizada</b> durante todo el proceso.</span></li>
+              </ul>
+              <a class="ex-live" href="https://wa.me/525663812199?text=Hola%2C%20quiero%20el%20plan%20Premium%20(%241%2C500)%20para%20mi%20invitaci%C3%B3n%20digital." target="_blank" rel="noopener">Quiero el plan Premium ›</a>
             </div>
           </section>
 
@@ -486,6 +599,25 @@
             });
           });
         }
+      })();
+    </script>
+
+    <!-- Planes de invitaciones: selector Esencial / Pro / Premium. -->
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".plan-tab"));
+        if (!tabs.length) return;
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            var p = document.getElementById(t.getAttribute("data-panel"));
+            if (p) p.hidden = !on;
+          });
+        }
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () { select(t); });
+        });
       })();
     </script>
 
